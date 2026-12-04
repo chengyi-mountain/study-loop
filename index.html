@@ -836,6 +836,37 @@ td b { color: var(--accent); font-weight: 600; }
 </style>
 </head>
 <body>
+<style>
+/* ===== 开屏：人能常清静／天地悉皆归 ===== */
+#splash{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;background:radial-gradient(120% 92% at 50% 18%, #fffdf9 0%, #f5f1e8 58%, #eee7d9 100%);color:#28251f;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+  padding:calc(24px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom));
+  animation:spOut .5s ease-in 1.45s both}
+#splash.done{display:none}
+#splash .sp-line{font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-size:clamp(17px,6vw,29px);letter-spacing:.12em;
+  line-height:2.05;text-align:center;color:#28251f;
+  animation:spIn .55s cubic-bezier(.2,.7,.2,1) both}
+#splash .sp-seal{margin-top:clamp(18px,4.2vw,28px);
+  width:clamp(42px,10.8vw,54px);height:clamp(42px,10.8vw,54px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:#a9552c;color:#fffdf9;border-radius:1.5px;
+  box-shadow:inset 0 0 0 1.5px rgba(255,253,249,.62),0 1px 0 rgba(0,0,0,.06);
+  font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-size:clamp(14px,3.7vw,18px);font-weight:700;line-height:1.1;
+  padding:.3em 0 .34em;animation:spIn .6s ease-out .3s both}
+#splash .sp-seal b{display:block;font-weight:700;line-height:1.02}
+#splash .sp-seal b:last-child{margin-top:-.14em}
+@keyframes spIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes spOut{to{opacity:0;visibility:hidden}}
+@media (max-height:430px){#splash .sp-line{font-size:clamp(15px,4.4vw,22px)}#splash .sp-seal{width:38px;height:38px;font-size:14px;margin-top:12px}}
+@media (prefers-reduced-motion:reduce){#splash .sp-line,#splash .sp-seal{animation:none}#splash{animation:spOut .4s linear 1.2s both}}
+@media print{#splash{display:none !important}}
+</style>
+<div id="splash" aria-hidden="true">
+  <div class="sp-line">人能常清静<br>天地悉皆归</div>
+  <span class="sp-seal"><b>澄</b><b>一</b></span>
+</div>
+
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
@@ -4452,4 +4483,22 @@ if (document.readyState === 'loading') {
 } else {
   init();
 }
+</script><script>
+/* 开屏：每次打开都播；点击/触屏/按键立退，不点约 1.9 秒自退 */
+(function(){
+  var el=document.getElementById("splash"); if(!el) return;
+  var gone=false;
+  function off(){
+    if(gone) return; gone=true;
+    el.style.animation="none"; el.style.transition="opacity .35s ease"; el.style.opacity="0";
+    setTimeout(function(){ el.classList.add("done"); if(el.parentNode) el.parentNode.removeChild(el); },380);
+  }
+  el.addEventListener("click",off);
+  el.addEventListener("touchend",off,{passive:true});
+  document.addEventListener("keydown",off);
+  el.addEventListener("animationend",function(e){
+    if(e.target!==el||gone) return; gone=true; el.classList.add("done");
+  });
+})();
 </script>
+
